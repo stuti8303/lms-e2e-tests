@@ -64,11 +64,9 @@ test.describe('LMS Setup - Training Catalog Form Regression', () => {
 
     await page.getByRole('button', { name: /Save Training|Save/i }).click();
 
-    await expect(
-      page.locator(
-        '#lms-training-form .invalid-feedback, app-feedback-popup'
-      ).first()
-    ).toBeVisible();
+   await expect(
+  page.locator('#lms-training-form .invalid-feedback:visible').first()
+).toBeVisible();
 
     await cancelFormIfOpen();
   });

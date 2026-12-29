@@ -30,7 +30,7 @@ test.describe('LMS Setup - Training Catalog', () => {
     await expect(page.locator('#lms-training-form')).toBeVisible({ timeout: 10000 });
 
     await page.getByRole('button', { name: /Save/i }).click();
-    await expect(page.locator('#lms-training-form .invalid-feedback, app-feedback-popup').first()).toBeVisible();
+await expect(page.locator('#lms-training-form .invalid-feedback:visible').first()).toBeVisible();
   });
 
   test('TC-SETUP-014B: checks Digital hides duration and Lessons tab opens', async () => {

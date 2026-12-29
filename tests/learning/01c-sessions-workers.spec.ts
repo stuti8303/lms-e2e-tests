@@ -12,10 +12,12 @@ test.describe('LMS Learning - Session Workers & Eligibility', () => {
     await expect(page.getByRole('heading', { name: 'Sessions' })).toBeVisible({ timeout: 15000 });
 
     const openBtn = page.locator('table tbody tr').first().getByRole('button', { name: /Open/i });
-    if (await openBtn.isVisible({ timeout: 3000 }).catch(() => false)) {
+    const hasOpen = await openBtn.waitFor({ state: 'visible', timeout: 10000 }).then(() => true).catch(() => false);
+    if (hasOpen) {
       await openBtn.click();
       const workersTab = page.getByRole('button', { name: 'Workers', exact: true });
-      if (await workersTab.isVisible({ timeout: 5000 }).catch(() => false)) {
+      const hasTab = await workersTab.waitFor({ state: 'visible', timeout: 10000 }).then(() => true).catch(() => false);
+      if (hasTab) {
         await workersTab.click();
         hasSession = true;
       }

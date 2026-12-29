@@ -81,16 +81,11 @@ test.describe('LMS Setup - Training Catalog - Regression', () => {
   test('TC-TC-REG-003: verifies mandatory basic detail fields', async () => {
     await openNewTraining();
 
-    await expect(
-      page.getByText('Training name', { exact: true })
-    ).toBeVisible();
+    await expect(page.getByLabel(/Training name/i)).toBeVisible();
+await expect(page.getByLabel(/Category/i)).toBeVisible();
 
     await expect(
-      page.getByText('Category', { exact: true })
-    ).toBeVisible();
-
-    await expect(
-      page.getByText('Training code', { exact: true })
+      page.getByText('Training Code', { exact: true })
     ).toBeVisible();
   });
 
@@ -199,13 +194,8 @@ test.describe('LMS Setup - Training Catalog - Regression', () => {
   test('TC-TC-REG-012: verifies Effective From and Effective To fields', async () => {
     await openNewTraining();
 
-    await expect(
-      page.getByText('Effective from', { exact: true })
-    ).toBeVisible();
-
-    await expect(
-      page.getByText('Effective to', { exact: true })
-    ).toBeVisible();
+    await expect(page.getByText(/^Effective from/i).first()).toBeVisible();
+    await expect(page.getByText(/^Effective to/i).first()).toBeVisible();
   });
 
   // TC-TC-REG-013

@@ -12,7 +12,8 @@ test.describe('LMS Learning - Attendance & Results', () => {
     await expect(page.getByRole('heading', { name: 'Sessions' })).toBeVisible({ timeout: 15000 });
 
     const openBtn = page.locator('table tbody tr').first().getByRole('button', { name: /Open/i });
-    if (await openBtn.isVisible({ timeout: 3000 }).catch(() => false)) {
+    const hasOpen = await openBtn.waitFor({ state: 'visible', timeout: 10000 }).then(() => true).catch(() => false);
+    if (hasOpen) {
       await openBtn.click();
       hasSession = true;
     }

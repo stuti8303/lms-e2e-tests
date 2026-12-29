@@ -5,7 +5,6 @@ import { loginAsAdmin, lmsSetupUrl } from '../../helpers/lms-auth';
 let page: Page;
 
 test.describe('LMS Setup - Training Catalog - Lessons', () => {
-  test.describe.configure({ mode: 'serial' });
 
   const uniqueTitle = () =>
     `PW Lesson ${Date.now()}`;
@@ -29,33 +28,18 @@ test.describe('LMS Setup - Training Catalog - Lessons', () => {
 
   async function openLessonsTab() {
     await page.goto(lmsSetupUrl('training-catalog'));
+    await page.locator('#lms-delivery').selectOption('DIGITAL');
 
-    await page.waitForLoadState('domcontentloaded');
+    const firstTraining = page.locator('table tbody tr a').first();
+    await expect(firstTraining).toBeVisible({ timeout: 15000 });
+    await firstTraining.click();
 
-    const editButton = page.locator(
-      'button[aria-label^="Edit "]'
-    ).first();
-
-    await expect(editButton).toBeVisible({
-      timeout: 15000,
-    });
-
-    await editButton.click();
-
-    await expect(
-      page.getByText('Edit Training Catalog', { exact: true })
-    ).toBeVisible({ timeout: 15000 });
-
-    const lessonsTab = page.getByText('Lessons', {
-      exact: true,
-    }).first();
-
-    await expect(lessonsTab).toBeVisible();
-
+    const lessonsTab = page.getByRole('button', { name: /Lessons/i }).first();
+    await expect(lessonsTab).toBeVisible({ timeout: 15000 });
     await lessonsTab.click();
 
     await expect(
-      page.getByRole('button', { name: 'New lesson' })
+      page.getByRole('button', { name: /New lesson/i })
     ).toBeVisible({ timeout: 15000 });
   }
 

@@ -574,42 +574,24 @@ test.describe('LMS Setup - Certificate Templates', () => {
   await closeFormIfOpen();
 });
 
-  // TC-SETUP-023
+    // TC-SETUP-023
   test('TC-SETUP-023: validates the designation requirement', async () => {
     await submitEmptyCertificateTemplate();
-
     await openWordingTab();
 
-    await expect(
-      page.locator('#lms-signer-job-0')
-    ).toBeVisible();
-
-    const designationField = page.locator(
-  'app-lms-field[label="Designation"]'
-);
-
-await expect(designationField).toBeVisible();
-
-await expect(
-  designationField.locator('.invalid-feedback:visible')
-).toBeVisible();
+    const jobSelect = page.locator('#lms-signer-job-0');
+    await expect(jobSelect).toBeVisible();
+    await expect(jobSelect).toHaveClass(/is-invalid/);
 
     await closeFormIfOpen();
   });
 
-  // TC-SETUP-024
+    // TC-SETUP-024
   test('TC-SETUP-024: validates the signature requirement', async () => {
     await submitEmptyCertificateTemplate();
-
     await openWordingTab();
 
-    await expect(
-      page.getByText(
-        'Draw or upload the signature.',
-        { exact: true }
-      )
-    ).toBeVisible({ timeout: 10000 });
-
+    await expect(page.getByText('Signature is required')).toBeVisible({ timeout: 10000 });
     await closeFormIfOpen();
   });
 

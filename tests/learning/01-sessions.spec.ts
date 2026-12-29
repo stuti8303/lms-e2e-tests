@@ -76,7 +76,10 @@ test.describe('LMS Learning - Sessions List & Calendar Views', () => {
   });
 
   test('TC-SESS-009: verifies Weekly Calendar displays hourly slots and proper grid borders', async () => {
-    await expect(page.locator('.lms-week-grid, table, [role="grid"]').first()).toBeVisible();
+    await expect(page.getByText('08:00', { exact: true })).toBeVisible();
+    await expect(page.getByText('09:00', { exact: true })).toBeVisible();
+    await expect(page.getByText('12:00', { exact: true })).toBeVisible();
+    await expect(page.getByText('20:00', { exact: true })).toBeVisible();
   });
 
   test('TC-SESS-010: verifies Weekly Calendar session cards show Seats label or icon with capacity', async () => {

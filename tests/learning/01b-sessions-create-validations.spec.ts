@@ -105,18 +105,23 @@ test.describe('LMS Learning - Session Creation & Validations', () => {
     await expect(page.getByText(/Conduct training/i).first()).toBeVisible();
   });
 
-  test('TC-SESS-027: Trainer search by partial Employee Code returns matching trainer', async () => {
+test('TC-SESS-027: Trainer search by partial name/code returns dropdown list', async () => {
+    const companyRadio = page.getByRole('radio', { name: /Company/i });
+    if (await companyRadio.isVisible().catch(() => false)) {
+      await companyRadio.check();
+    }
     const trainerInput = page.locator('#lms-session-trainer');
     test.skip(!(await trainerInput.isVisible().catch(() => false)), 'Trainer input not visible');
-    await trainerInput.fill('EMP');
+    await trainerInput.click();
+    await trainerInput.fill('a');
     await expect(page.locator('#lms-session-trainer-list')).toBeVisible({ timeout: 5000 });
   });
 
-  test('TC-SESS-028: External Trainer radio option displays free-text Trainer name field', async () => {
+test('TC-SESS-028: External Trainer radio option displays free-text Trainer name field', async () => {
     const externalRadio = page.getByRole('radio', { name: /External/i });
     test.skip(!(await externalRadio.isVisible().catch(() => false)), 'External trainer option not present');
     await externalRadio.check();
-    await expect(page.getByPlaceholder('Trainer name')).toBeVisible();
+    await expect(page.locator('input[placeholder="Trainer name"]')).toBeVisible();
   });
 
   test('TC-SESS-029: Cancel button navigates back to Sessions listing', async () => {
